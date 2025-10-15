@@ -125,17 +125,17 @@ def promptForReSort():
     return "y" in input(inputPrompt).lower()
 
 def promptForCapacity(eventName):
-    inputPrompt = "No capacity found for event: " + eventName + "\nEnter capacity desired: "
-    while True:
-        try:
-            capcity = int(input(inputPrompt))
-        except ValueError:
-            print("Invalid capacity entered. Please enter a whole number.")
-            continue
-        else:
-            break
-    return capcity
-    #return 25
+    # inputPrompt = "No capacity found for event: " + eventName + "\nEnter capacity desired: "
+    # while True:
+    #     try:
+    #         capcity = int(input(inputPrompt))
+    #     except ValueError:
+    #         print("Invalid capacity entered. Please enter a whole number.")
+    #         continue
+    #     else:
+    #         break
+    # return capcity
+    return 26
 
 def emptyPrompt():
     input("Press Enter to continue...")
@@ -159,13 +159,17 @@ def getTeamsFromInput(programSelection):
     # convertDictToFile(convertedDict, GENERATED_TEAMS_FROM_MANUAL_FILE, programSelection)
     # return convertedDict
     filePath = validateFilePath()
-    allTeams = pd.read_excel(filePath, sheet_name=0)
+    allTeams = pd.read_excel(filePath, sheet_name=1)
     allTeams.set_index('Team Number', drop=False, inplace=True)
     allTeams[HAS_REGISTERED_ADDED_FIELD]=0
-    registeredTeams = pd.read_excel(filePath, sheet_name=1, header=None).iloc[:, 0]
+    registeredTeams = pd.read_excel(filePath, sheet_name=1, header=0).iloc[:, 0]
     teamsToSort = {}
     for team in registeredTeams:
-        teamsToSort.update(allTeams.loc[allTeams['Team Number'] == team].to_dict('index'))
+        teamData = allTeams.loc[allTeams['Team Number'] == team].to_dict('index')
+        postalCode = teamData[team]['Team Postal Code']
+        teamData[team][TEAM_POSTAL_CODE_DATATYPE] = postalCode
+        teamData[team]['location'] = [dict(DEFAULT_LAT_LON)]
+        teamsToSort.update(teamData)
     convertDictToFile(teamsToSort, GENERATED_TEAMS_FROM_MANUAL_FILE, programSelection)
     return teamsToSort
 
@@ -185,5 +189,5 @@ def validateFilePath():
         except:
             break
     """
-    return "/Users/jasoncheng/Desktop/FLL_Team_Sorter/src/List for Jason.xlsx"
+    return "/Users/jasoncheng/workspace/FLL_Team_Sorter/src/25-26PrelimTeamsEvents.xlsx"
     

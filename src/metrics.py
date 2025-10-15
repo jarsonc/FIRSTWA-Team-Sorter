@@ -1,10 +1,10 @@
-import random
-import contextily as cx
-import geodatasets
-import geopandas
-import matplotlib.pyplot as plt
+import ast
 import pandas as pd
 import pgeocode
+import geopandas
+import matplotlib.pyplot as plt
+from shapely.geometry import Point
+import contextily as cx
 
 from ast import literal_eval
 from constants import PANDAS_EVENT_DATAFRAME_COLUMN_TITLE, PANDAS_LAT_DATAFRAME_COLUMN_TITLE, PANDAS_LON_DATAFRAME_COLUMN_TITLE, PANDAS_TEAM_DATAFRAME_COLUMN_TITLE
@@ -29,6 +29,8 @@ METRIC_DATA = {
     FLAGGED_TEAMS: [],
     WEIRD_TEAMS: []
 } 
+
+MAP_URL = "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_2_counties.zip"
 
 def printMetricData():
     print("Teams with their first choice event: ", len(METRIC_DATA[FIRST_CHOICE_EVENT_TEAMS]))
@@ -56,6 +58,8 @@ def generateMap(eventsWithTeamList, allTeams, allTeamData):
             teamEventPairs[team[0]] = event
     for team in allTeams:
         teamLatLon = allTeamData.get(team).get('location')[0]
+        if isinstance(teamLatLon, str):
+            teamLatLon = ast.literal_eval(teamLatLon)
         if teamLatLon == DEFAULT_LAT_LON:
             teamLatLon = guessLocation(allTeamData, team)
         assignedEvent = teamEventPairs[team]

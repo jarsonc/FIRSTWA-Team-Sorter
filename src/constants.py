@@ -13,7 +13,7 @@ TEAM_POSTAL_CODE_DATATYPE_MANUAL_INPUT = "Team Postal Code"
 WEEKEND_DAYS = ["Sunday", "Saturday"]
 
 FIRST_WA_TEAMS_URL = "https://es02.firstinspires.org/teams/_search?size={numTeams:n}"
-FIRST_WA_TEAMS_POSTFIX = "&from=0&source_content_type=application/json&source={%22query%22:{%22bool%22:{%22must%22:[{%22bool%22:{%22should%22:[{%22match%22:{%22team_type%22:%22FLL%22}}]}},{%22bool%22:{%22should%22:[{%22match%22:{%22fk_program_seasons%22:%22335%22}},{%22match%22:{%22fk_program_seasons%22:%22333%22}},{%22match%22:{%22fk_program_seasons%22:%22337%22}},{%22match%22:{%22fk_program_seasons%22:%22331%22}}]}},{%22match%22:{%22team_country%22:%22USA%22}},{%22match%22:{%22team_stateprov%22:%22WA%22}}]}},%22sort%22:%22team_number_yearly%22}"
+FIRST_WA_TEAMS_POSTFIX = "&from=0&source_content_type=application/json&source={%22query%22:{%22bool%22:{%22must%22:[{%22bool%22:{%22should%22:[{%22match%22:{%22team_type%22:%22FLL%22}}]}},{%22match%22:{%22team_country%22:%22USA%22}},{%22match%22:{%22profile_year%22:%222025%22}},{%22match%22:{%22team_stateprov%22:%22WA%22}}]}},%22sort%22:%22team_number_yearly%22}"
 FIRST_WA_EVENTS_URL = "https://es02.firstinspires.org/events/_search?size={numEvents:n}"
 FIRST_WA_EVENTS_POSTFIX = "&from=0&source_content_type=application/json&source={%22query%22:{%22bool%22:{%22must%22:[{%22bool%22:{%22should%22:[{%22match%22:{%22event_type%22:%22FLL%22}}]}},{%22range%22:{%22date_end%22:{%22gte%22:%222024-10-01%22,%22lte%22:%222025-01-01%22}}},{%22match%22:{%22event_country%22:%22USA%22}},{%22match%22:{%22event_stateprov%22:%22WA%22}}]}},%22sort%22:%22event_name.raw%22}"
 

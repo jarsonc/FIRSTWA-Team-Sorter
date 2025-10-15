@@ -28,6 +28,25 @@ def importFLLTeams(programSelection):
     convertDictToFile(teamsToSort, GENERATED_TEAMS_FROM_WEBSITE_FILE, programSelection)
     return teamsToSort
 
+def filterFLLTeams(allTeamsFromFIRST, allTeamsFromWA):
+    filteredTeams = allTeamsFromFIRST.copy()
+    teamsRemovedFromList = []
+    teamsNotInFIRSTDatabase = []
+    print("Filtering from FIRST: ", len(allTeamsFromFIRST), "down to: ", len(allTeamsFromWA))
+    for team in allTeamsFromFIRST:
+        if team not in allTeamsFromWA.keys():
+            teamsRemovedFromList.append(team)
+            filteredTeams.pop(team)
+    for team in allTeamsFromWA:
+        if team not in filteredTeams.keys():
+            teamsNotInFIRSTDatabase.append(team)
+            filteredTeams[team] = allTeamsFromWA[team]
+    print(filteredTeams)
+    print("Teams not in FIRSTWA: ", str(teamsRemovedFromList))
+    print("Teams added to FIRST list: ", str(teamsNotInFIRSTDatabase))
+    input("...wait")
+    return filteredTeams
+
 def importFLLEvents(programSelection):
     print("Fetching event data from FIRST API")
     r = urllib.request.urlopen(FIRST_WA_EVENTS_URL.format(numEvents = getNumEvents()) + FIRST_WA_EVENTS_POSTFIX)
